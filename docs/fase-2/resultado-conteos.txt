@@ -1,0 +1,3 @@
+Browser tab: 2, Title: "reportes | Table Editor | CampusFix | CampusFix Académico | Supabase", URL: "https://supabase.com/dashboard/project/obayxqfmzdixwosymnbx/editor/17705?schema=public".
+There has been no change in the accessibility tree.
+The focused UI element is 167 editor (settable) Description: Editor content, Value: x where x.schemaname='public' and x.tablename=c.tabla) as politicas from conteos c join pg_tables p on p.schemaname='public' and p.tablename=c.tabla order by c.tabla;
