@@ -60,3 +60,8 @@ Para compartir el código, excluir `build/`, `.dart_tool/`, cachés del IDE y `c
 
 Abre [CampusFix en GitHub Pages](https://angelcurry30.github.io/campusfix/). Consulta [GITHUB_PAGES.md](GITHUB_PAGES.md) para recompilar y publicar.
 
+
+## Entregables para evaluación
+
+Todos los archivos de entrega están organizados en [entregables/](entregables/README.md).
+

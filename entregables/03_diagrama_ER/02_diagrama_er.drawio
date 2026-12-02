@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram name="CampusFix ER" id="campusfix-fase1">
+    <mxGraphModel dx="1500" dy="1120" grid="1" gridSize="10" page="1" pageWidth="1500" pageHeight="1120">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="CampusFix | Diagrama entidad-relacion" style="text;html=1;fontSize=27;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="15" width="1100" height="40" />
+        </mxCell>
+        <mxCell id="subtitle" value="Unidad 4 - Fase 1 | PostgreSQL / Supabase | 9 tablas" style="text;html=1;fontSize=14;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="60" width="1100" height="30" />
+        </mxCell>
+        <mxCell id="edge0" value="1 : 0..N" source="categorias" target="reportes" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=oval;strokeColor=#57738e;fontSize=12;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="410" y="174" />
+              <mxPoint x="410" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" value="1 : 0..N" source="prioridades" target="reportes" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=oval;strokeColor=#57738e;fontSize=12;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="425" y="355" />
+              <mxPoint x="425" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="1 : 0..N" source="ubicaciones" target="reportes" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=oval;strokeColor=#57738e;fontSize=12;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" value="1 : 0..N" source="estados_reporte" target="reportes" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=oval;strokeColor=#57738e;fontSize=12;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="440" y="835" />
+              <mxPoint x="440" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="0..1 : 0..N" source="perfiles" target="reportes" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=oval;strokeColor=#57738e;fontSize=12;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" value="1 : 0..N" source="reportes" target="evidencias" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=oval;strokeColor=#57738e;fontSize=12;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="960" y="455" />
+              <mxPoint x="960" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="1 : 0..N" source="reportes" target="historial_estados" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=oval;strokeColor=#57738e;fontSize=12;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="1 : 0..N" source="estados_reporte" target="historial_estados" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=oval;strokeColor=#57738e;fontSize=12;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="210" y="985" />
+              <mxPoint x="1030" y="985" />
+              <mxPoint x="1030" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" value="1 : 0..1" source="historial_estados" target="notificaciones" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=oval;strokeColor=#57738e;fontSize=12;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="categorias" value="&lt;b&gt;categorias&lt;/b&gt;&lt;hr&gt;codigo : varchar(30) [PK]&lt;br&gt;nombre : varchar(60) [UQ]&lt;br&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#ffffff;strokeColor=#173f73;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="130" width="350" height="88" />
+        </mxCell>
+        <mxCell id="prioridades" value="&lt;b&gt;prioridades&lt;/b&gt;&lt;hr&gt;codigo : varchar(20) [PK]&lt;br&gt;nombre : varchar(30) [UQ]&lt;br&gt;orden : smallint [UQ]&lt;br&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#ffffff;strokeColor=#173f73;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="300" width="350" height="110" />
+        </mxCell>
+        <mxCell id="estados_reporte" value="&lt;b&gt;estados_reporte&lt;/b&gt;&lt;hr&gt;codigo : varchar(20) [PK]&lt;br&gt;nombre : varchar(40) [UQ]&lt;br&gt;descripcion : varchar(200)&lt;br&gt;orden : smallint [UQ]&lt;br&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#ffffff;strokeColor=#173f73;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="780" width="350" height="132" />
+        </mxCell>
+        <mxCell id="ubicaciones" value="&lt;b&gt;ubicaciones&lt;/b&gt;&lt;hr&gt;id : bigint [PK, IDENTITY]&lt;br&gt;nombre : varchar(100) [UQ]&lt;br&gt;requiere_detalle : boolean&lt;br&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#ffffff;strokeColor=#173f73;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="500" width="350" height="110" />
+        </mxCell>
+        <mxCell id="perfiles" value="&lt;b&gt;perfiles&lt;/b&gt;&lt;hr&gt;id : uuid [PK]&lt;br&gt;nombre : varchar(100)&lt;br&gt;correo : varchar(254) [UQ*, NULL]&lt;br&gt;creado_en : timestamptz&lt;br&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#ffffff;strokeColor=#173f73;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="130" width="350" height="132" />
+        </mxCell>
+        <mxCell id="reportes" value="&lt;b&gt;reportes&lt;/b&gt;&lt;hr&gt;id : bigint [PK, IDENTITY]&lt;br&gt;titulo : varchar(100)&lt;br&gt;descripcion : varchar(600)&lt;br&gt;categoria_codigo : varchar(30) [FK]&lt;br&gt;prioridad_codigo : varchar(20) [FK]&lt;br&gt;estado_codigo : varchar(20) [FK]&lt;br&gt;ubicacion_id : bigint [FK]&lt;br&gt;ubicacion_detalle : varchar(100) [NULL]&lt;br&gt;autor_id : uuid [FK, NULL]&lt;br&gt;creado_en : timestamptz&lt;br&gt;actualizado_en : timestamptz&lt;br&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#ffffff;strokeColor=#173f73;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="400" width="350" height="286" />
+        </mxCell>
+        <mxCell id="evidencias" value="&lt;b&gt;evidencias&lt;/b&gt;&lt;hr&gt;id : uuid [PK]&lt;br&gt;reporte_id : bigint [FK]&lt;br&gt;bucket : varchar(63) [UQ*]&lt;br&gt;ruta_objeto : text [UQ*]&lt;br&gt;nombre_original : varchar(255)&lt;br&gt;tipo_mime : varchar(50)&lt;br&gt;tamano_bytes : bigint&lt;br&gt;creado_en : timestamptz&lt;br&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#ffffff;strokeColor=#173f73;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1105" y="130" width="350" height="220" />
+        </mxCell>
+        <mxCell id="historial_estados" value="&lt;b&gt;historial_estados&lt;/b&gt;&lt;hr&gt;id : bigint [PK, IDENTITY]&lt;br&gt;reporte_id : bigint [FK]&lt;br&gt;estado_codigo : varchar(20) [FK]&lt;br&gt;registrado_en : timestamptz&lt;br&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#ffffff;strokeColor=#173f73;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1105" y="510" width="350" height="132" />
+        </mxCell>
+        <mxCell id="notificaciones" value="&lt;b&gt;notificaciones&lt;/b&gt;&lt;hr&gt;id : bigint [PK, IDENTITY]&lt;br&gt;historial_id : bigint [FK, UQ]&lt;br&gt;leida_en : timestamptz [NULL]&lt;br&gt;creado_en : timestamptz&lt;br&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=#ffffff;strokeColor=#173f73;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1105" y="800" width="350" height="132" />
+        </mxCell>
+        <mxCell id="legend" value="PK: clave primaria | FK: clave foranea | UQ: unico | NULL: opcional | Sin NULL: obligatorio | IDENTITY: numero generado&lt;br&gt;Cada conector: padre : hijo. UQ*: lower(correo), o compuesto (bucket, ruta_objeto). SQL adjunto para restricciones completas." style="text;html=1;align=left;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="1020" width="1420" height="70" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

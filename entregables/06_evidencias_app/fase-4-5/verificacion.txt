@@ -1,0 +1,69 @@
+CampusFix - Fases 4 y 5: resultados observados
+
+Código:
+- Formulario precargado de edición sobre el ID existente.
+- UPDATE de título, descripción, categoría, prioridad y ubicación.
+- DELETE filtrado por ID tras AlertDialog de confirmación.
+- Validaciones, guardado bloqueado, indicadores, SnackBar y estados vacíos.
+
+Comprobaciones ejecutadas sobre la versión final:
+flutter analyze --no-pub: No issues found! (2.5 s).
+flutter test --no-pub: +10 All tests passed! (9 s).
+flutter test --no-pub test_live/supabase_connection_test.dart
+  --dart-define-from-file=config/supabase.local.json:
+  +1 All tests passed! (2 s).
+flutter build web --no-pub --dart-define-from-file=config/supabase.local.json:
+  Wasm dry run succeeded. Built build/web (27.6 s, compilación final).
+
+Pruebas locales:
+- Precarga y edición de campos, ubicación con detalle obligatorio.
+- Rechazo del servidor conserva campos y reporte original.
+- Botón deshabilitado durante guardado; sin escrituras duplicadas.
+- Cancelar diálogo no ejecuta DELETE.
+- DELETE fallido conserva el reporte.
+- DELETE confirmado actualiza lista, historial y avisos.
+- Recarga fallida después de DELETE no restaura el registro eliminado.
+- Estado vacío en reportes y notificaciones.
+- Móvil y horizontal, texto 160%, animaciones reducidas.
+- Fallo de conexión y reintento, creación y avisos históricos.
+
+Prueba de servicio real:
+- Creó su propio reporte temporal, editó campos y ubicación.
+- Recuperó los cambios desde otro cliente y conservó fecha/ID.
+- Cambió estado, verificó historial y lectura de aviso.
+- Eliminó su reporte temporal y verificó cantidades originales.
+- No modificó los doce reportes de demostración ni sus archivos.
+
+Recorrido adicional en navegador:
+- Inicio con doce reportes originales.
+- Alta vacía mostró dos errores de texto y tres de selección.
+- Alta temporal asignó CF-020.
+- Edición precargada guardó título y descripción con el mismo folio.
+- Capturas 01_validaciones.jpg, 02_reporte_creado.jpg,
+  03_edicion.jpg y 04_edicion_guardada.jpg.
+- La sesión de navegador dejó de estar disponible antes de terminar
+  la comprobación visual tras recargar y capturar el diálogo.
+  No se declara completada esa parte visual. El diálogo, cancelación,
+  fallo y confirmación sí pasaron en las pruebas automatizadas de widgets.
+
+Continuación mediante la API pública existente:
+- GET de ID 20 confirmó título 'Prueba temporal CRUD 1796184950027 editado'
+  y descripción 'Descripción editada desde Flutter y guardada en Supabase.'.
+  Confirmación independiente de la persistencia de la edición.
+- DELETE dirigido a ID 20 y a ese título exacto limpió el único reporte
+  temporal del recorrido; no se ejecutó borrado masivo.
+- Conteos posteriores por Content-Range: reportes 12,
+  historial_estados 30, notificaciones 30.
+
+Cierre de evidencia visual:
+- Se generaron 05_dialogo_prueba_flutter.png y 06_borrado_prueba_flutter.png
+  mediante RenderRepaintBoundary de la app ejecutada en flutter test.
+- Datos: servidor HTTP local de prueba, no datos de Supabase.
+- La prueba enfocada de cancelar/fallar/confirmar terminó +1 All tests passed.
+- La captura automatizada complementa las cuatro capturas reales del navegador.
+
+Limitaciones de alcance:
+- Verificada compilación web, no APK ni otras plataformas nativas.
+- Acceso compartido académico; login simulado, sin autenticación real.
+- Los PNG de demostración se conservan en Storage al borrar reportes.
+  No se implementó carga de fotos del dispositivo ni borrado de objetos.

@@ -1,0 +1,49 @@
+CampusFix - Fases 2 y 3
+Entorno: Flutter 3.44.2 stable / Dart 3.12.2 / Windows.
+
+FASE 2
+07_completar_catalogos.sql ejecutado en Supabase: Success. No rows returned.
+Consulta 06_conteos_rls.sql después de la ampliación:
+categorias           10   RLS true   1 política
+estados_reporte      10   RLS true   1 política
+evidencias           12   RLS true   1 política
+historial_estados    30   RLS true   2 políticas
+notificaciones      30   RLS true   3 políticas
+perfiles            12   RLS true   1 política
+prioridades         10   RLS true   1 política
+reportes            12   RLS true   1 política
+ubicaciones         10   RLS true   1 política
+
+FASE 3 - COMANDOS Y RESULTADOS OBSERVADOS
+flutter pub get (FLUTTER_WINDOWS=false): dependencias resueltas.
+flutter test --no-pub: +5 All tests passed! (repetido tras verificar el orden).
+flutter analyze --no-pub: No issues found! (6.4s).
+flutter test --no-pub test_live/supabase_connection_test.dart --dart-define-from-file=config/supabase.local.json:
+  +1 All tests passed! (repetido con orden de catálogos y reportes verificado).
+flutter build web --no-pub --dart-define-from-file=config/supabase.local.json:
+  Wasm dry run succeeded.
+  Built build/web (47.3s, compilación final).
+
+La prueba real usó el repositorio y cliente oficiales contra el proyecto
+obayxqfmzdixwosymnbx. Comprobó los cuatro catálogos, lectura de reportes,
+obtención de URL firmada en Storage, creación de un reporte temporal,
+lectura persistente desde un segundo cliente, cambio a review, generación
+de dos eventos, lectura de su aviso y eliminación del reporte temporal.
+Al finalizar comprobó que se mantenían las cantidades originales de
+reportes y avisos; el reporte temporal ya no estaba.
+
+La prueba no utiliza service_role ni contraseña de PostgreSQL.
+La verificación de compilación es web. No se compiló APK ni versiones
+nativas de iOS, macOS o Windows.
+
+REVISION EN NAVEGADOR
+Vista previa local: http://127.0.0.1:8793/
+Inicio: 12 reportes, 3 por cada uno de los cuatro estados con datos.
+Reportes recientes ordenados por ID descendente, comenzando por CF-012.
+Detalle CF-012: metadatos reales y demo-12.png cargado desde Storage.
+Reportes: diez filtros de estado procedentes del catálogo remoto.
+Filtro Programado: cero registros y estado vacío correcto.
+Volver a Todos: doce registros recuperados en la lista.
+Consola de la vista previa: sin errores observados.
+Capturas: capturas/01_inicio.jpg, 02_detalle_storage.jpg,
+03_reportes_catalogos.jpg y 04_estado_vacio.jpg.
